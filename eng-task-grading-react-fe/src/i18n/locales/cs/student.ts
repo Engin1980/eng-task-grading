@@ -57,6 +57,8 @@ export const student = {
     emptyText: "Pro tento kurz nejsou evidovány žádné docházky.",
     dayEvent: "Den/Událost",
     status: "Stav účasti",
+    points: "Získané body: {{value}}",
+    minPoints: "očekávané minimum {{value}}",
   },
   loginManagement: {
     loadError: "Chyba při načítání tokenů.",

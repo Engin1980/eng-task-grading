@@ -59,6 +59,8 @@ export const student: typeof cs = {
     emptyText: "No attendance is recorded for this course.",
     dayEvent: "Day/Event",
     status: "Attendance status",
+    points: "Points earned: {{value}}",
+    minPoints: "expected minimum {{value}}",
   },
   loginManagement: {
     loadError: "Error while loading tokens.",

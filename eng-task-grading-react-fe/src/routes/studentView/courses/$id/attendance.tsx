@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useStudentViewData } from '../../../../contexts/StudentViewDataContext';
 import { useTranslation } from 'react-i18next';
+import { useFormatters } from '../../../../i18n/format';
 
 interface AttendanceDay {
   title: string;
@@ -12,6 +13,8 @@ interface AttendanceSet {
   id: number;
   title: string;
   days: AttendanceDay[];
+  points: number;
+  minWeight: number | null;
 }
 
 export const Route = createFileRoute('/studentView/courses/$id/attendance')({
@@ -20,6 +23,8 @@ export const Route = createFileRoute('/studentView/courses/$id/attendance')({
 
 function RouteComponent() {
   const { t } = useTranslation('student');
+  const { formatNumber } = useFormatters();
+  const format = (v: number) => formatNumber(v, { maximumFractionDigits: 2 });
   const courseDataOrNull = useStudentViewData();
   const courseData = courseDataOrNull!;
   const attendances = courseData.attendances;
@@ -39,7 +44,9 @@ function RouteComponent() {
     return {
       id: attendance.id,
       title: attendance.title,
-      days
+      days,
+      points: days.reduce((sum, d) => sum + (d.weight ?? 0), 0),
+      minWeight: attendance.minWeight
     };
   });
 
@@ -66,6 +73,14 @@ function RouteComponent() {
           {/* Header each attendance set */}
           <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
             <h3 className="text-lg font-medium text-gray-900">{attendanceSet.title}</h3>
+            <p className="mt-1 text-sm text-gray-600">
+              {t('attendance.points', { value: format(attendanceSet.points) })}
+              {attendanceSet.minWeight !== null && attendanceSet.minWeight !== undefined && (
+                <span className="text-gray-500 ml-2">
+                  {' '}({t('attendance.minPoints', { value: format(attendanceSet.minWeight) })})
+                </span>
+              )}
+            </p>
           </div>
 
           {/* Table for each attendance set */}

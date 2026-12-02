@@ -48,7 +48,7 @@ public record AttendanceCreateDto(
 public record AttendanceUpdateDto
 (
   string Title,
-  int? MinWeight
+  double? MinWeight
 );
 
 public record AttendanceOverviewDto(

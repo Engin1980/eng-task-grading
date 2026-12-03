@@ -1,0 +1,40 @@
+{
+  "sqltools.connections": [
+    {
+      "connectionTimeout": 15,
+      "mssqlOptions": {
+        "appName": "SQLTools",
+        "useUTC": true,
+        "encrypt": true,
+        "trustServerCertificate": true
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 7102,
+      "driver": "MSSQL",
+      "name": "Eng-Agilium",
+      "username": "sa",
+      "password": "Testovaci#123",
+      "database": "eng-agilium-db"
+    },
+    {
+      "connectionTimeout": 15,
+      "mssqlOptions": {
+        "appName": "SQLTools",
+        "useUTC": true,
+        "encrypt": true,
+        "trustServerCertificate": true
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 8104,
+      "driver": "MSSQL",
+      "name": "EngTaskGrading",
+      "database": "TaskGradesDB",
+      "username": "sa",
+      "password": "Bublinka#1"
+    }
+  ]
+}

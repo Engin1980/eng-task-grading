@@ -101,7 +101,7 @@ function RouteComponent() {
                         {course.code}
                       </span>
                     </div>
-                    <div className="mt-3">
+                    {/* <div className="mt-3">
                       <div>
                         <span className="text-xs text-gray-500 uppercase">
                           {t("courses.tasks")}
@@ -118,7 +118,7 @@ function RouteComponent() {
                           {course.attendancesCount}
                         </span>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
